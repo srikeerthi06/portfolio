@@ -1,5 +1,4 @@
-@import 'tailwindcss';
-
+@import "tailwindcss";
 @theme {
   --color-ink: #07070a;
   --color-ink-2: #0e0e13;
