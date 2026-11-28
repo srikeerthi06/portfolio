@@ -7,10 +7,23 @@ import { ProjectArt } from './Poster';
 
 const block = {
   hidden: { opacity: 0, y: 24, filter: 'blur(8px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: EASE } },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.7, ease: EASE },
+  },
 };
 
-export default function ProjectModal({ project, onClose, onSwitch }: { project: Project; onClose: () => void; onSwitch: (p: Project) => void }) {
+export default function ProjectModal({
+  project,
+  onClose,
+  onSwitch,
+}: {
+  project: Project;
+  onClose: () => void;
+  onSwitch: (p: Project) => void;
+}) {
   useScrollLock(true);
   const scroller = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -18,7 +31,11 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
   useEffect(() => {
     const prevFocus = document.activeElement as HTMLElement | null;
     closeBtn.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
@@ -31,9 +48,15 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
   }, [project.id]);
 
   const more = projects.filter((p) => p.id !== project.id);
+  const demoUrl = project.demoUrl;
 
   return (
-    <motion.div className="fixed inset-0 z-[140]" role="dialog" aria-modal="true" aria-labelledby={`title-${project.id}-modal`}>
+    <motion.div
+      className="fixed inset-0 z-[140]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={`title-${project.id}-modal`}
+    >
       <motion.div
         className="absolute inset-0 bg-black/80 backdrop-blur-md"
         initial={{ opacity: 0 }}
@@ -41,7 +64,13 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
         exit={{ opacity: 0 }}
         onClick={onClose}
       />
-      <div ref={scroller} data-lenis-prevent className="absolute inset-0 overflow-y-auto overscroll-contain" onClick={onClose}>
+
+      <div
+        ref={scroller}
+        data-lenis-prevent
+        className="absolute inset-0 overflow-y-auto overscroll-contain"
+        onClick={onClose}
+      >
         <motion.div
           className="relative mx-auto min-h-full max-w-5xl bg-ink-2 shadow-2xl sm:my-10 sm:min-h-0 sm:rounded-2xl"
           onClick={(e) => e.stopPropagation()}
@@ -49,12 +78,17 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, y: 30, transition: { duration: 0.3 } }}
         >
-          {/* billboard */}
+          {/* Billboard */}
           <div className="relative h-[52vh] min-h-[340px] overflow-hidden sm:rounded-t-2xl">
-            <motion.div layoutId={`art-${project.id}`} className="absolute inset-0" transition={{ duration: 0.7, ease: EASE }}>
+            <motion.div
+              layoutId={`art-${project.id}`}
+              className="absolute inset-0"
+              transition={{ duration: 0.7, ease: EASE }}
+            >
               <ProjectArt project={project} />
             </motion.div>
             <div className="absolute inset-0 bg-gradient-to-t from-ink-2 via-ink-2/30 to-transparent" />
+
             <button
               ref={closeBtn}
               type="button"
@@ -65,9 +99,16 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
             >
               ✕
             </button>
+
             <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-10">
-              <motion.p className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.34em] text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-                <span className="font-display text-xl tracking-normal text-crimson-2">S</span> ORIGINAL
+              <motion.p
+                className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.34em] text-bone/80"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+              >
+                <span className="font-display text-xl tracking-normal text-crimson-2">S</span>
+                ORIGINAL
               </motion.p>
               <motion.h2
                 id={`title-${project.id}-modal`}
@@ -80,7 +121,12 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
             </div>
           </div>
 
-          <motion.div className="px-5 pb-12 sm:px-10" initial="hidden" animate="show" transition={{ staggerChildren: 0.08, delayChildren: 0.25 }}>
+          <motion.div
+            className="px-5 pb-12 sm:px-10"
+            initial="hidden"
+            animate="show"
+            transition={{ staggerChildren: 0.08, delayChildren: 0.25 }}
+          >
             <motion.div variants={block} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-mist">
               <span className="font-semibold text-[#46e3a8]">{project.year}</span>
               <span className="h-1 w-1 rounded-full bg-smoke" />
@@ -91,25 +137,45 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               {project.logline}
             </motion.p>
 
-            {project.github && (
+            {(demoUrl || project.github) && (
               <motion.div variants={block} className="mt-6 flex flex-wrap gap-3">
-                <Magnetic>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="link"
-                    className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
-                  >
-                    GitHub ↗
-                  </a>
-                </Magnetic>
+                {demoUrl && (
+                  <Magnetic>
+                    <a
+                      href={demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="link"
+                      aria-label={`Open live demo for ${project.title} in a new tab`}
+                      className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
+                    >
+                      ▶ Live Demo ↗
+                    </a>
+                  </Magnetic>
+                )}
+
+                {project.github && (
+                  <Magnetic>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="link"
+                      aria-label={`View ${project.title} source code on GitHub in a new tab`}
+                      className="flex min-h-12 items-center gap-2 rounded-md border border-white/30 bg-black/30 px-6 text-[15px] font-bold text-bone backdrop-blur transition hover:border-white/70 hover:bg-black/60"
+                    >
+                      GitHub ↗
+                    </a>
+                  </Magnetic>
+                )}
               </motion.div>
             )}
 
-            {/* impact */}
+            {/* Impact */}
             <motion.section variants={block} className="mt-12">
-              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Result / Impact</h3>
+              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                Result / Impact
+              </h3>
               <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3 lg:grid-cols-5">
                 {project.metrics.map((m, i) => (
                   <motion.div
@@ -119,7 +185,10 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.5 + i * 0.07, duration: 0.5, ease: EASE }}
                   >
-                    <p className="font-display text-4xl leading-none text-bone sm:text-5xl" style={{ color: i === 0 ? project.palette.accent : undefined }}>
+                    <p
+                      className="font-display text-4xl leading-none text-bone sm:text-5xl"
+                      style={{ color: i === 0 ? project.palette.accent : undefined }}
+                    >
                       {m.value}
                     </p>
                     <p className="mt-2 text-xs leading-snug text-mist">{m.label}</p>
@@ -130,34 +199,45 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
 
             <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
               <motion.section variants={block}>
-                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">My Contribution</h3>
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                  My Contribution
+                </h3>
                 <ul className="space-y-4">
-                  {project.build.map((b) => (
-                    <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-bone/85">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: project.palette.accent }} />
-                      {b}
+                  {project.build.map((item) => (
+                    <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-bone/85">
+                      <span
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ background: project.palette.accent }}
+                      />
+                      {item}
                     </li>
                   ))}
                 </ul>
               </motion.section>
+
               <div className="space-y-10">
                 <motion.section variants={block}>
-                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Tech Stack</h3>
+                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                    Tech Stack
+                  </h3>
                   <div className="flex flex-wrap gap-2">
-                    {project.stack.map((t) => (
-                      <span key={t} className="glass rounded-full px-3 py-1.5 text-sm font-medium text-bone">
-                        {t}
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="glass rounded-full px-3 py-1.5 text-sm font-medium text-bone">
+                        {tech}
                       </span>
                     ))}
                   </div>
                 </motion.section>
+
                 <motion.section variants={block}>
-                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Key Features</h3>
+                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                    Key Features
+                  </h3>
                   <ul className="space-y-2.5">
-                    {project.features.map((f) => (
-                      <li key={f} className="flex items-start gap-3 text-sm text-bone/85">
+                    {project.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm text-bone/85">
                         <span className="text-crimson-2">✓</span>
-                        {f}
+                        {feature}
                       </li>
                     ))}
                   </ul>
@@ -165,24 +245,24 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               </div>
             </div>
 
-            {/* more like this */}
+            {/* More like this */}
             <motion.section variants={block} className="mt-14 border-t border-white/10 pt-8">
               <h3 className="mb-4 font-sans text-lg font-semibold text-bone">More Originals</h3>
               <div className="grid gap-4 sm:grid-cols-2">
-                {more.map((p) => (
+                {more.map((item) => (
                   <button
-                    key={p.id}
+                    key={item.id}
                     type="button"
                     data-cursor="view"
-                    onClick={() => onSwitch(p)}
+                    onClick={() => onSwitch(item)}
                     className="group relative aspect-video overflow-hidden rounded-xl text-left ring-1 ring-white/10 transition hover:ring-white/30"
                   >
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
-                      <ProjectArt project={p} />
+                      <ProjectArt project={item} />
                     </div>
                     <div className="absolute inset-x-0 bottom-0 p-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-mist">{p.genre}</p>
-                      <p className="font-display text-3xl leading-none tracking-wide text-bone">{p.title}</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-mist">{item.genre}</p>
+                      <p className="font-display text-3xl leading-none tracking-wide text-bone">{item.title}</p>
                     </div>
                   </button>
                 ))}

@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion';
 import type { Project } from '../data/portfolio';
 import { EASE, Tilt } from './fx';
@@ -45,29 +44,29 @@ export default function ProjectCard({
             </div>
           </motion.div>
 
-          {/* Dark overlay for readable text */}
           <div className="absolute inset-0 bg-black/25" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-black/95" />
 
-          {/* Top branding */}
           <div className="absolute left-5 top-5 z-10 flex items-center gap-2 sm:left-7 sm:top-7">
-            <span className="font-display text-xl leading-none text-crimson-2">
-              S
-            </span>
-            <span className="text-[10px] font-bold tracking-[0.34em] text-white/90">
-              ORIGINAL
-            </span>
+            <span className="font-display text-xl leading-none text-crimson-2">S</span>
+            <span className="text-[10px] font-bold tracking-[0.34em] text-white/90">ORIGINAL</span>
           </div>
 
           <span className="absolute right-5 top-5 z-10 rounded border border-white/40 bg-black/40 px-2 py-1 text-[10px] font-bold text-white backdrop-blur sm:right-7 sm:top-7">
             {project.year}
           </span>
 
-          {/* Project details */}
           <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-7 [transform:translateZ(40px)]">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-crimson-2 sm:text-[11px]">
-              {project.genre}
-            </p>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-crimson-2 sm:text-[11px]">
+                {project.genre}
+              </p>
+              {project.category && (
+                <span className="rounded-full border border-crimson-2/50 bg-crimson-2/15 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-white/90">
+                  {project.category}
+                </span>
+              )}
+            </div>
 
             <motion.h3
               layoutId={`title-${project.id}`}
@@ -81,12 +80,12 @@ export default function ProjectCard({
             </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.stack.slice(0, 7).map((t) => (
+              {project.stack.slice(0, 7).map((technology) => (
                 <span
-                  key={t}
+                  key={technology}
                   className="rounded-full border border-white/10 bg-black/55 px-2.5 py-1 text-[10px] font-medium text-white/95 backdrop-blur-md sm:text-[11px]"
                 >
-                  {t}
+                  {technology}
                 </span>
               ))}
             </div>
@@ -96,13 +95,30 @@ export default function ProjectCard({
                 ▶ View Project
               </span>
 
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="link"
+                  aria-label={`Open ${project.title} demo or showcase in a new tab`}
+                  onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => event.stopPropagation()}
+                  className="flex min-h-11 items-center gap-2 rounded-md border border-crimson-2/70 bg-crimson-2/15 px-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-crimson-2 hover:bg-crimson-2/30"
+                >
+                  Demo ↗
+                </a>
+              )}
+
               {project.github && (
                 <a
                   href={project.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   data-cursor="link"
-                  onClick={(e) => e.stopPropagation()}
+                  aria-label={`Open ${project.title} GitHub repository in a new tab`}
+                  onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => event.stopPropagation()}
                   className="flex min-h-11 items-center gap-2 rounded-md border border-white/40 bg-black/55 px-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white hover:bg-black/80"
                 >
                   GitHub ↗

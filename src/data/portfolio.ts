@@ -21,6 +21,7 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/srikeerthi-reddy-mandadi-449327327',
     github: 'https://github.com/srikeerthi06',
+    whatsapp: 'https://wa.me/919347065366',
   },
   resumePdf: '/assets/Srikeerthi_Mandadi_Resume.pdf',
   portrait: {
@@ -79,6 +80,10 @@ export type Project = {
   metrics: Metric[];
   /** Omit when the repository isn't public — the GitHub button is hidden instead of linking to a 404. */
   github?: string;
+  /** Public demo, walkthrough, or project presentation link. */
+  demoUrl?: string;
+  /** Category used by project filters. */
+  category?: 'AI / ML' | 'Web Development' | 'Mobile' | 'Healthcare' | 'Robotics' | 'Security';
   /** Public asset path used as the visual cover on project cards. */
   coverImage?: string;
   palette: Palette;
@@ -101,6 +106,8 @@ export const projects: Project[] = [
     ],
     features: ['Accelerometer-based crash detection', '10-second alert cancellation', 'Intelligent ambulance routing', 'Live GPS tracking and SOS alerts', 'AI first-aid guidance', '27,000+ offline emergency locations'],
     metrics: [{ value: '27K+', label: 'offline emergency locations' }, { value: '10 sec', label: 'crash alert cancellation window' }],
+    category: 'Mobile',
+    demoUrl: 'https://vimeo.com/1231106382?fl=ip&fe=ec',
     github: 'https://github.com/srikeerthi06/crashaid.git',
     coverImage: '/assets/projects/crashaid-cover.png',
     palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
@@ -121,6 +128,8 @@ export const projects: Project[] = [
     ],
     features: ['WebAuthn passkey registration and login', 'Windows Hello authentication', 'Multiple passkeys per user', 'JWT-protected API routes', 'Secure recovery questions'],
     metrics: [],
+    category: 'Security',
+    demoUrl: 'https://vimeo.com/1250546658',
     github: 'https://github.com/srikeerthi06/SecureAuth.git',
     coverImage: '/assets/projects/secureauth-cover.png',
     palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' },
@@ -141,6 +150,8 @@ export const projects: Project[] = [
     ],
     features: ['Natural-language activity logging', 'Configurable emission factors', 'Daily, weekly and monthly summaries', 'Emission trend dashboard', 'Net Zero goal tracking', 'Personalized CO2 reduction recommendations'],
     metrics: [],
+    category: 'AI / ML',
+    demoUrl: 'https://www.linkedin.com/posts/srikeerthi-reddy-mandadi-449327327_googledevfest-googleadk-gemini-ugcPost-7522510818681413632-ak75/',
     github: 'https://github.com/srikeerthi06/drishti-carbon-backend.git',
     coverImage: '/assets/projects/drishti-cover.png',
     palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
@@ -161,6 +172,8 @@ export const projects: Project[] = [
     ],
     features: ['Base64 audio input', 'MFCC feature extraction', 'AI-generated vs human voice classification', 'Waveform and spectrogram visualization'],
     metrics: [],
+    category: 'AI / ML',
+    demoUrl: 'https://huggingface.co/spaces/srikeerthi-9/ai-voice-fraud-detector',
     coverImage: '/assets/projects/ai-fraud-detector-cover.png',
     palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
     motif: 'flow',
@@ -180,6 +193,8 @@ export const projects: Project[] = [
     ],
     features: ['Real-time patient vital monitoring', 'Face recognition', 'QR-based patient identification', 'English, Telugu and Hindi voice assistant', 'Alerts and patient history dashboard'],
     metrics: [],
+    category: 'Healthcare',
+    demoUrl: 'https://www.linkedin.com/posts/srikeerthi-reddy-mandadi-449327327_hackathon-finalist-ai-share-7455811407658266624-WSNp',
     coverImage: '/assets/projects/healthcare-monitoring-cover.png',
     palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' },
     motif: 'tenants',
@@ -199,6 +214,7 @@ export const projects: Project[] = [
     ],
     features: ['QR-based patient records', 'Role-based access', 'Doctor, patient and administrator dashboards', 'Prescription OCR', 'AI-powered medical summaries'],
     metrics: [],
+    category: 'Healthcare',
     coverImage: '/assets/projects/swasthyalink-cover.png',
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'shield',
@@ -218,6 +234,8 @@ export const projects: Project[] = [
     ],
     features: ['Voice control', 'Hand gesture recognition', 'Blynk mobile app control', 'Live streaming', 'UDP communication'],
     metrics: [],
+    category: 'Robotics',
+    demoUrl: 'https://www.linkedin.com/posts/srikeerthi-reddy-mandadi-449327327_artificialintelligence-robotics-computervision-activity-7446941953486884864-tWNc',
     coverImage: '/assets/projects/astra-robot-cover.png',
     palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
     motif: 'flow',
@@ -536,7 +554,7 @@ export const introSlides: IntroSlide[] = [
   {
     kicker: 'Introduction',
     title: 'Software Engineer',
-    lines: ['SrikeerthiReddy Mandadi', 'Full Stack Developer · AI & ML'],
+    lines: ['Srikeerthi Mandadi', 'Full Stack Developer · AI & ML'],
     chips: ['Software Engineering', 'Full Stack', 'AI'],
   },
   {
@@ -572,6 +590,17 @@ export const introSlides: IntroSlide[] = [
     lines: ['AI-powered applications · Healthcare technology', 'Emergency response · Intelligent systems'],
   },
 ];
+
+/**
+ * Content for the How I Work section. These describe a development process,
+ * not employment or client experience.
+ */
+export const workApproach = [
+  { number: '01', title: 'Understand the problem', description: 'Clarify the user need, constraints and expected outcome before choosing a technology.', tags: ['Research', 'Requirements', 'Planning'] },
+  { number: '02', title: 'Design the system', description: 'Break the solution into components, define data flows and choose a practical architecture.', tags: ['Architecture', 'API design', 'Data modelling'] },
+  { number: '03', title: 'Build in iterations', description: 'Develop the core workflow first, then integrate the frontend, backend and intelligent features.', tags: ['Implementation', 'Integration', 'Iteration'] },
+  { number: '04', title: 'Test and improve', description: 'Validate important user flows, fix issues and refine usability, reliability and performance.', tags: ['Testing', 'Debugging', 'Improvement'] },
+] as const;
 
 export type ProfileId = 'sushmita' | 'recruiter' | 'developer' | 'creative';
 export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';

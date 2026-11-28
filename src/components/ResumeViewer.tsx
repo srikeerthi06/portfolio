@@ -22,7 +22,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            Education, training, projects, achievements and {certifications.length} certifications — view it here or take a copy with you.
+            Education, technical skills, projects, achievements and {certifications.length} certifications — view the resume here or download a copy.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Magnetic className="w-full">
@@ -40,6 +40,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
                 href={profile.resumePdf}
                 download="Srikeerthi_Mandadi_Resume.pdf"
                 data-cursor="link"
+                aria-label="Download Srikeerthi Mandadi's resume as a PDF"
                 className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
               >
                 ⤓ Download Resume
@@ -48,8 +49,8 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
           </div>
           <dl className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/10 text-center">
             {[
-              { v: education[0].score.replace('CGPA ', ''), k: 'CGPA' },
-              { v: String(projects.length), k: 'Originals' },
+              { v: education[0]?.score?.replace('CGPA ', '') || '—', k: 'CGPA' },
+              { v: String(projects.length), k: 'Projects' },
               { v: String(certifications.length), k: 'Certs' },
             ].map((s) => (
               <div key={s.k} className="bg-ink-2 px-2 py-4">
@@ -74,7 +75,7 @@ function CollapsibleSheet() {
       </div>
       {!open && (
         <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center rounded-b-2xl bg-gradient-to-t from-ink via-ink/85 to-transparent pb-4 md:hidden">
-          <button type="button" onClick={() => setOpen(true)} className="glass min-h-11 rounded-full px-5 text-sm font-semibold text-bone">
+          <button type="button" onClick={() => setOpen(true)} aria-expanded={open} className="glass min-h-11 rounded-full px-5 text-sm font-semibold text-bone">
             Read the full story ↓
           </button>
         </div>
@@ -97,16 +98,10 @@ export function ResumeSheet() {
           <h3 className="mt-1 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[0.9] tracking-wide text-bone">{profile.fullName}</h3>
         </div>
         <div className="text-xs leading-relaxed text-mist sm:text-right">
-          <a href={`mailto:${profile.email}`} className="block hover:text-bone">
-            {profile.email}
-          </a>
-          <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-bone">
-            LinkedIn ↗
-          </a>
+          <a href={`mailto:${profile.email}`} className="block hover:text-bone">{profile.email}</a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-bone">LinkedIn ↗</a>
           {' · '}
-          <a href={profile.links.github} target="_blank" rel="noreferrer" className="hover:text-bone">
-            GitHub ↗
-          </a>
+          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-bone">GitHub ↗</a>
         </div>
       </header>
 
@@ -116,24 +111,18 @@ export function ResumeSheet() {
           {education.map((e) => (
             <div key={e.school} className="mb-4">
               <div className="flex flex-wrap justify-between gap-x-3">
-                <p className="text-sm font-semibold text-bone">
-                  {e.school}, {e.place}
-                </p>
+                <p className="text-sm font-semibold text-bone">{e.school}, {e.place}</p>
                 <p className="text-xs text-smoke">{e.period}</p>
               </div>
-              <p className="text-xs text-mist">
-                {e.degree} · <span className="text-bone/80">{e.score}</span>
-              </p>
+              <p className="text-xs text-mist">{e.degree} · <span className="text-bone/80">{e.score}</span></p>
             </div>
           ))}
 
           <H>Work Experience</H>
-          {experience.map((x) => (
-            <div key={x.company}>
+          {experience.length > 0 ? experience.map((x) => (
+            <div key={x.company} className="mb-4">
               <div className="flex flex-wrap justify-between gap-x-3">
-                <p className="text-sm font-semibold text-bone">
-                  {x.company} — {x.role}
-                </p>
+                <p className="text-sm font-semibold text-bone">{x.company} — {x.role}</p>
                 <p className="text-xs text-smoke">{x.period}</p>
               </div>
               <ul className="mt-2 space-y-1.5">
@@ -145,7 +134,9 @@ export function ResumeSheet() {
                 ))}
               </ul>
             </div>
-          ))}
+          )) : (
+            <p className="text-xs leading-relaxed text-mist">Professional experience is not listed yet. Project development and hackathon work are highlighted below.</p>
+          )}
 
           <H>Projects</H>
           {projects.map((p) => (
@@ -174,20 +165,20 @@ export function ResumeSheet() {
           <ul className="space-y-2">
             {achievements.map((a) => (
               <li key={a.id} className="text-xs leading-relaxed text-mist">
-                <span className="font-semibold text-bone">
-                  {a.title} — {a.org}.
-                </span>{' '}
+                <span className="font-semibold text-bone">{a.title} — {a.org}.</span>{' '}
                 {a.detail}
               </li>
             ))}
           </ul>
 
           <H>Certifications</H>
-          <p className="text-xs leading-relaxed text-mist">
-            {Array.from(new Set(certifications.map((c) => c.issuer)))
-              .map((iss) => `${iss}: ${certifications.filter((c) => c.issuer === iss).map((c) => c.name).join(', ')}`)
-              .join(' · ')}
-          </p>
+          <div className="space-y-2">
+            {certifications.map((c) => (
+              <a key={c.name} href={c.link} target="_blank" rel="noopener noreferrer" className="block text-xs leading-relaxed text-mist transition hover:text-bone">
+                <span className="font-semibold text-bone/90">{c.issuer}:</span> {c.name} ↗
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </article>
