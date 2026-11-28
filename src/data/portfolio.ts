@@ -603,7 +603,7 @@ export const workApproach = [
 ] as const;
 
 export type ProfileId = 'sushmita' | 'recruiter' | 'developer' | 'creative';
-export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
+export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments'  | 'approach' | 'story';
 
 export const viewerProfiles: {
   id: ProfileId;
@@ -617,28 +617,28 @@ export const viewerProfiles: {
     name: 'Srikeerthi',
     blurb: 'My portfolio, projects & journey',
     color: '#e5132b',
-    order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'],
+    order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'approach', 'story'],
   },
   {
     id: 'recruiter',
     name: 'Recruiter',
     blurb: 'Resume, achievements & skills first',
     color: '#4cc9ff',
-    order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
+    order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks', 'approach'],
   },
   {
     id: 'developer',
     name: 'Developer',
     blurb: 'Projects, stack & GitHub first',
     color: '#46e3a8',
-    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
+    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'approach', 'story'],
   },
   {
     id: 'creative',
     name: 'Creative',
     blurb: 'The story arc & highlights first',
     color: '#ffb547',
-    order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'story'],
+    order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'approach', 'story'],
   },
 ];
 
@@ -649,5 +649,6 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Selected highlights', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
   moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments`, palette: crimson },
+  approach: { nav: 'How I Work', card: 'My Approach', meta: 'Discover • Architect • Develop • Validate • Deploy', palette: jade },
   story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet },
 };
