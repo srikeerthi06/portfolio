@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 import type { Palette, Project } from '../data/portfolio';
 
 /**
- * Generated "key art" for thumbnails — layered gradients, light falloff and a motif.
- * No stock imagery: every card is art-directed from its palette.
+ * Generated fallback key art for projects without a supplied cover image.
  */
 export function PosterBackdrop({ palette, children, className = '' }: { palette: Palette; children?: ReactNode; className?: string }) {
   return (
@@ -27,8 +26,23 @@ export function PosterBackdrop({ palette, children, className = '' }: { palette:
   );
 }
 
-/** Motif illustrations for each Original, built from the project's own architecture. */
+/** Uses each project's real cover image, with the original generated artwork as fallback. */
 export function ProjectArt({ project, className = '' }: { project: Project; className?: string }) {
+  if (project.coverImage) {
+    return (
+      <div className={`absolute inset-0 overflow-hidden ${className}`}>
+        <img
+          src={project.coverImage}
+          alt={`${project.title} project cover`}
+          className="h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/5" />
+      </div>
+    );
+  }
+
   const a = project.palette.accent;
   return (
     <PosterBackdrop palette={project.palette} className={className}>
@@ -55,7 +69,7 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
             <rect x="200" y="56" width="150" height="94" rx="12" strokeWidth="2" strokeOpacity="0.85" />
             <rect x="214" y="72" width="28" height="20" rx="4" strokeOpacity="0.7" />
             <line x1="214" x2="330" y1="124" y2="124" strokeWidth="3" strokeOpacity="0.4" strokeDasharray="18 8" />
-            <g transform="translate(176 196)" fontFamily="Inter" fontSize="10" fill={a} stroke="none" letterSpacing="2">
+            <g transform="translate(176 196)">
               <circle cx="16" cy="16" r="16" fill="none" stroke={a} strokeWidth="2" />
               <path d="M34 16 h46" stroke={a} strokeWidth="2" />
               <circle cx="96" cy="16" r="16" fill="none" stroke={a} strokeWidth="2" strokeOpacity="0.8" />
@@ -69,18 +83,9 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
           <g fill="none" stroke={a}>
             {[0, 1, 2].map((r) =>
               [0, 1, 2, 3].map((c) => (
-                <rect
-                  key={`${r}-${c}`}
-                  x={196 + c * 44}
-                  y={50 + r * 44}
-                  width="34"
-                  height="34"
-                  rx="7"
-                  strokeWidth="1.6"
-                  strokeOpacity={0.25 + ((r + c) % 3) * 0.25}
-                  fill={(r + c) % 4 === 0 ? a : 'none'}
-                  fillOpacity="0.25"
-                />
+                <rect key={`${r}-${c}`} x={196 + c * 44} y={50 + r * 44} width="34" height="34" rx="7"
+                  strokeWidth="1.6" strokeOpacity={0.25 + ((r + c) % 3) * 0.25}
+                  fill={(r + c) % 4 === 0 ? a : 'none'} fillOpacity="0.25" />
               )),
             )}
             <path d="M188 200 h190" strokeWidth="2" strokeOpacity="0.7" />
