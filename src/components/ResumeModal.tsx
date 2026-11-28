@@ -7,7 +7,8 @@ import { useMedia } from '../hooks/useMedia';
 import { EASE } from './fx';
 import { ResumeSheet } from './ResumeViewer';
 
-/** Full-screen PDF viewer. On phones it offers open/download options. */
+const RESUME_FILENAME = 'Srikeerthi_Mandadi_Resume.pdf';
+
 export default function ResumeModal({ onClose }: { onClose: () => void }) {
   useScrollLock(true);
   const small = useMedia('(max-width: 767px)');
@@ -30,7 +31,7 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
       exit={{ opacity: 0 }}
       role="dialog"
       aria-modal="true"
-      aria-label="Srikeerthi Reddy Resume"
+      aria-label="Srikeerthi Mandadi Resume"
     >
       <div className="gutter flex h-16 shrink-0 items-center justify-between gap-3 pt-[env(safe-area-inset-top)]">
         <p className="truncate font-display text-2xl tracking-wide text-bone">
@@ -40,7 +41,7 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
         <div className="flex items-center gap-2">
           <a
             href={resumeUrl}
-            download="SrikeerthiReddy_Mandadi_Resume.pdf"
+            download={RESUME_FILENAME}
             className="rounded-md bg-bone px-4 py-2 text-xs font-bold text-ink"
           >
             ⤓ Download
@@ -79,7 +80,7 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
           </div>
         ) : (
           <iframe
-            title="Srikeerthi Reddy resume PDF"
+            title="Srikeerthi Mandadi resume PDF"
             src={`${resumeUrl}#view=FitH`}
             className="h-full w-full rounded-xl bg-white"
           />
