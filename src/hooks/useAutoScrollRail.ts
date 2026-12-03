@@ -1,3 +1,4 @@
+
 import { useEffect, type RefObject } from 'react';
 
 export function useAutoScrollRail(
@@ -30,12 +31,14 @@ export function useAutoScrollRail(
       if (!paused) {
         const maxScroll = element.scrollWidth - element.clientWidth;
 
-        if (maxScroll > 1) {
-          const nextPosition =
-            element.scrollLeft + (speed * elapsed) / 1000;
-
-          element.scrollLeft =
-            nextPosition >= maxScroll ? 0 : nextPosition;
+        if (element.scrollLeft < maxScroll) {
+          element.scrollLeft = Math.min(
+            element.scrollLeft + (speed * elapsed) / 1000,
+            maxScroll
+          );
+        } else {
+          cancelAnimationFrame(animationFrame);
+          return;
         }
       }
 
@@ -49,18 +52,15 @@ export function useAutoScrollRail(
     element.addEventListener('mouseleave', resume);
     element.addEventListener('touchstart', pause, { passive: true });
     element.addEventListener('touchend', resume);
-    element.addEventListener('touchcancel', resume);
 
     animationFrame = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(animationFrame);
-
       element.removeEventListener('mouseenter', pause);
       element.removeEventListener('mouseleave', resume);
       element.removeEventListener('touchstart', pause);
       element.removeEventListener('touchend', resume);
-      element.removeEventListener('touchcancel', resume);
     };
   }, [rail, speed]);
 }
