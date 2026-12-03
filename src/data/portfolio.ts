@@ -25,8 +25,8 @@ export const profile = {
   },
   resumePdf: '/assets/Srikeerthi_Mandadi_Resume.pdf',
   portrait: {
-    src: '/assets/srikeerthi-portrait.jpeg',
-    srcSet: '/assets/srikeerthi-portrait.jpeg 1086w',
+    src: '/assets/srikeerthi-portrait.png',
+    srcSet: '/assets/srikeerthi-portrait.png 1086w',
     alt: 'Portrait of Srikeerthi Mandadi',
   },
   interests: ['Artificial Intelligence', 'Healthcare Technology', 'Emergency Response Systems', 'Real-Time Intelligent Systems'],
