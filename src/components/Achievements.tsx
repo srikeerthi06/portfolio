@@ -1,3 +1,4 @@
+
 import { useRef } from 'react';
 import { useAutoScrollRail } from '../hooks/useAutoScrollRail';
 import { motion } from 'framer-motion';
@@ -50,6 +51,7 @@ export default function Achievements() {
     <>
       <SectionHeading kicker="Awards season" title="Top Moments" />
 
+      {/* Achievement Cards */}
       <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [perspective:1400px]">
         {achievements.map((a, i) => (
           <motion.div
@@ -117,66 +119,86 @@ export default function Achievements() {
         ))}
       </div>
 
+      {/* Certificates Section */}
       <div className="mt-16">
         <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-2">
-          <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
-            Certified{' '}
-            <span className="text-mist">
-              · {certifications.length} credentials
-            </span>
-          </h3>
+          <div>
+            <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
+              My Certificates
+              <span className="text-mist">
+                {' '}· {certifications.length} credentials
+              </span>
+            </h3>
+
+            <p className="mt-2 text-xs text-mist">
+              Hackathons, achievements and certifications
+            </p>
+          </div>
 
           <p className="text-xs text-smoke">
-            {issuers.join(' · ')} · Hover or touch to pause
+            {issuers.join(' · ')}
           </p>
         </div>
 
         <div className="group/rail relative">
           <div
             ref={rail}
-            className="rail gutter flex gap-3 overflow-x-auto py-5"
+            className="rail gutter flex gap-4 overflow-x-auto py-5"
             aria-label="Certificates automatically scrolling horizontally"
           >
-            {certifications.map((c, i) => (
-              <motion.a
-                key={c.name}
-                href={c.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="link"
-                aria-label={`View ${c.name} certificate from ${c.issuer}`}
-                className="group relative flex w-[230px] shrink-0 flex-col justify-between rounded-xl bg-ink-2 p-4 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: Math.min(i, 6) * 0.04,
-                  ease: EASE,
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">
-                    {c.issuer}
-                  </span>
+            {certifications.map((c, i) => {
+              const fileId = c.link.match(/\/d\/([^/]+)/)?.[1];
 
-                  <span
-                    aria-hidden="true"
-                    className="text-sm text-smoke transition group-hover:text-bone"
-                  >
-                    ↗
-                  </span>
-                </div>
+              const imageUrl = fileId
+                ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`
+                : '';
 
-                <p className="mt-6 text-sm font-medium leading-snug text-bone">
-                  {c.name}
-                </p>
+              return (
+                <motion.a
+                  key={c.name}
+                  href={c.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="link"
+                  aria-label={`View ${c.name} certificate`}
+                  className="group relative flex w-[300px] shrink-0 flex-col overflow-hidden rounded-xl bg-ink-2 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.5,
+                    delay: Math.min(i, 6) * 0.04,
+                    ease: EASE,
+                  }}
+                >
+                  <div className="flex h-[210px] items-center justify-center overflow-hidden bg-white p-2">
+                    <img
+                      src={imageUrl}
+                      alt={c.name}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  </div>
 
-                <span className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mist">
-                  View certificate ↗
-                </span>
-              </motion.a>
-            ))}
+                  <div className="p-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-2">
+                      {c.issuer}
+                    </p>
+
+                    <p className="mt-2 text-sm font-medium text-bone">
+                      {c.name}
+                    </p>
+
+                    <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-mist">
+                      View full certificate ↗
+                    </p>
+                  </div>
+                </motion.a>
+              );
+            })}
           </div>
 
           <RailButtons rail={rail} />
