@@ -1,4 +1,3 @@
-
 import { useEffect, type RefObject } from 'react';
 
 export function useAutoScrollRail(
@@ -9,13 +8,7 @@ export function useAutoScrollRail(
     const element = rail.current;
     if (!element) return;
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
-
-    if (reducedMotion.matches) return;
-
-    let frame = 0;
+    let animationFrame = 0;
     let previousTime = 0;
     let paused = false;
 
@@ -35,36 +28,36 @@ export function useAutoScrollRail(
       previousTime = time;
 
       if (!paused) {
-        const loopWidth = element.scrollWidth / 2;
+        const maxScroll = element.scrollWidth - element.clientWidth;
 
-        if (loopWidth > element.clientWidth) {
-          element.scrollLeft += (speed * elapsed) / 1000;
+        if (maxScroll > 1) {
+          const nextPosition =
+            element.scrollLeft + (speed * elapsed) / 1000;
 
-          if (element.scrollLeft >= loopWidth) {
-            element.scrollLeft -= loopWidth;
-          }
+          element.scrollLeft =
+            nextPosition >= maxScroll ? 0 : nextPosition;
         }
       }
 
-      frame = window.requestAnimationFrame(animate);
+      animationFrame = requestAnimationFrame(animate);
     };
+
+    element.style.scrollBehavior = 'auto';
+    element.style.scrollSnapType = 'none';
 
     element.addEventListener('mouseenter', pause);
     element.addEventListener('mouseleave', resume);
-    element.addEventListener('focusin', pause);
-    element.addEventListener('focusout', resume);
     element.addEventListener('touchstart', pause, { passive: true });
-    element.addEventListener('touchend', resume, { passive: true });
-    element.addEventListener('touchcancel', resume, { passive: true });
+    element.addEventListener('touchend', resume);
+    element.addEventListener('touchcancel', resume);
 
-    frame = window.requestAnimationFrame(animate);
+    animationFrame = requestAnimationFrame(animate);
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      cancelAnimationFrame(animationFrame);
+
       element.removeEventListener('mouseenter', pause);
       element.removeEventListener('mouseleave', resume);
-      element.removeEventListener('focusin', pause);
-      element.removeEventListener('focusout', resume);
       element.removeEventListener('touchstart', pause);
       element.removeEventListener('touchend', resume);
       element.removeEventListener('touchcancel', resume);
