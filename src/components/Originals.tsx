@@ -69,7 +69,7 @@ function AutoScrollingOriginals({
         ))}
         <Outro />
         {!reduced && (
-          <div aria-hidden="true" inert className="contents">
+          <div aria-hidden="true" className="contents pointer-events-none">
             {projects.map((p, i) => (
               <ProjectCard key={`loop-${p.id}`} project={p} index={i} onOpen={() => onOpen(p)} />
             ))}
@@ -79,4 +79,4 @@ function AutoScrollingOriginals({
       </motion.div>
     </div>
   );
-}
+} 

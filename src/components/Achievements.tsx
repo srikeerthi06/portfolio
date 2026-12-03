@@ -134,7 +134,7 @@ export default function Achievements() {
             ))}
 
             {!reduced && (
-              <div aria-hidden="true" inert className="contents">
+              <div aria-hidden="true" className="contents pointer-events-none">
                 {certifications.map((c) => (
                   <div
                     key={`loop-${c.name}`}
