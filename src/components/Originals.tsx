@@ -12,7 +12,7 @@ export default function Originals({
 }) {
   const rail = useRef<HTMLDivElement>(null);
 
-  useAutoScrollRail(rail, 28);
+  useAutoScrollRail(rail, 30);
 
   return (
     <div className="py-6">
