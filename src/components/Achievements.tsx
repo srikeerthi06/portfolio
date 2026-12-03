@@ -1,4 +1,6 @@
 import { useRef } from 'react';
+import { useAutoScrollRail } from '../hooks/useAutoScrollRail';
+import { useReducedMotionPref } from '../hooks/useMedia';
 import { motion } from 'framer-motion';
 import { achievements, certifications } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
@@ -31,6 +33,8 @@ function Laurel({ side }: { side: 'l' | 'r' }) {
 export default function Achievements() {
   const rail = useRef<HTMLDivElement>(null);
   const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
+  const reduced = useReducedMotionPref();
+  useAutoScrollRail(rail, 22);
 
   return (
     <>
@@ -88,17 +92,20 @@ export default function Achievements() {
         ))}
       </div>
 
-      {/* Certifications rail */}
       <div className="mt-16">
         <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-2">
           <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
             Certified <span className="text-mist">· {certifications.length} credentials</span>
           </h3>
-          <p className="text-xs text-smoke">{issuers.join(' · ')}</p>
+          <p className="text-xs text-smoke">{issuers.join(' · ')} · Hover or touch to pause</p>
         </div>
 
         <div className="group/rail relative">
-          <div ref={rail} className="rail gutter flex snap-x gap-3 overflow-x-auto py-5">
+          <div
+            ref={rail}
+            className="rail gutter flex snap-x gap-3 overflow-x-auto py-5"
+            aria-label="Certificates, automatically scrolling horizontally"
+          >
             {certifications.map((c, i) => (
               <motion.a
                 key={c.name}
@@ -122,8 +129,27 @@ export default function Achievements() {
                   </span>
                 </div>
                 <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
+                <span className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mist">View certificate ↗</span>
               </motion.a>
             ))}
+
+            {!reduced && (
+              <div aria-hidden="true" inert className="contents">
+                {certifications.map((c) => (
+                  <div
+                    key={`loop-${c.name}`}
+                    className="flex w-[230px] shrink-0 snap-start flex-col justify-between rounded-xl bg-ink-2 p-4 ring-1 ring-white/10"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
+                      <span aria-hidden="true" className="text-sm text-smoke">↗</span>
+                    </div>
+                    <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
+                    <span className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-mist">View certificate ↗</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
           <RailButtons rail={rail} />
         </div>
