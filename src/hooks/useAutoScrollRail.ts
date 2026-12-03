@@ -1,3 +1,4 @@
+
 import { useEffect, type RefObject } from 'react';
 
 export function useAutoScrollRail(
@@ -8,7 +9,10 @@ export function useAutoScrollRail(
     const element = rail.current;
     if (!element) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
     if (reducedMotion.matches) return;
 
     let frame = 0;
@@ -26,6 +30,7 @@ export function useAutoScrollRail(
 
     const animate = (time: number) => {
       if (!previousTime) previousTime = time;
+
       const elapsed = Math.min(time - previousTime, 40);
       previousTime = time;
 

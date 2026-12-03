@@ -1,3 +1,4 @@
+
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { profile, projects, type Project } from '../data/portfolio';
@@ -21,7 +22,9 @@ function Intro() {
       <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">
         Explore my projects across AI, emergency response, healthcare, robotics and full-stack development. Open any title for the full story.
       </p>
-      <p className="mt-6 text-xs tracking-[0.24em] text-smoke">AUTO-SCROLLING · HOVER OR TOUCH TO PAUSE</p>
+      <p className="mt-6 text-xs tracking-[0.24em] text-smoke">
+        AUTO-SCROLLING · HOVER OR TOUCH TO PAUSE
+      </p>
     </div>
   );
 }
@@ -65,13 +68,25 @@ function AutoScrollingOriginals({
         aria-label="Projects, automatically scrolling horizontally"
       >
         {projects.map((p, i) => (
-          <ProjectCard key={p.id} project={p} index={i} onOpen={() => onOpen(p)} />
+          <ProjectCard
+            key={p.id}
+            project={p}
+            index={i}
+            onOpen={() => onOpen(p)}
+          />
         ))}
+
         <Outro />
+
         {!reduced && (
           <div aria-hidden="true" className="contents pointer-events-none">
             {projects.map((p, i) => (
-              <ProjectCard key={`loop-${p.id}`} project={p} index={i} onOpen={() => onOpen(p)} />
+              <ProjectCard
+                key={`loop-${p.id}`}
+                project={p}
+                index={i}
+                onOpen={() => onOpen(p)}
+              />
             ))}
             <Outro />
           </div>
@@ -79,4 +94,4 @@ function AutoScrollingOriginals({
       </motion.div>
     </div>
   );
-} 
+}
